@@ -20,6 +20,7 @@ struct LiveNotice: Identifiable, Equatable {
         case "focus": return "checkmark.circle.fill"
         case "calendar": return "calendar"
         case "battery": return "battery.25percent"
+        case "charged": return "battery.100percent.bolt"
         case "notification": return "app.badge.fill"
         case "clipboard": return "doc.on.clipboard.fill"
         case "undo": return "clock.arrow.circlepath"
@@ -29,7 +30,7 @@ struct LiveNotice: Identifiable, Equatable {
     @MainActor var tint: Color {
         switch kind {
         case "alarm": return Ink.alarm
-        case "focus": return Ink.focus
+        case "focus", "charged": return Ink.focus
         case "battery": return .red
         case "calendar": return CalendarModel.shared.color
         default: return .white
@@ -56,7 +57,6 @@ final class LiveCenter: NSObject, UNUserNotificationCenterDelegate {
 
     @ObservationIgnored private var visibleWork: DispatchWorkItem?
     @ObservationIgnored private var lastEventID: String?
-    @ObservationIgnored private var lastBatteryLow = false
     @ObservationIgnored private var lastSound = Date.distantPast
     @ObservationIgnored private var bannerTimer: Timer?
     @ObservationIgnored private let bannerQueue = DispatchQueue(label: "veylit.banners", qos: .utility)
@@ -196,10 +196,7 @@ final class LiveCenter: NSObject, UNUserNotificationCenterDelegate {
             lastEventID = id
             post(title: cal.title ?? "Calendar event", detail: date > now ? "Starts in \(max(1, Int(ceil(date.timeIntervalSince(now) / 60)))) min" : "Happening now", kind: "calendar")
         }
-        let sys = SystemModel.shared
-        let low = sys.hasBattery && sys.batteryLevel <= 20 && !sys.plugged
-        if low && !lastBatteryLow { LivingLight.shared.moment(warm: true); post(title: "Battery at \(sys.batteryLevel)%", detail: "Connect power when it suits you.", kind: "battery") }
-        lastBatteryLow = low
+        BatteryCare.shared.tick()
         if now.timeIntervalSince(lastPermissionRefresh) > 60 { lastPermissionRefresh = now; refreshPermission(); expireActivities() }
     }
 

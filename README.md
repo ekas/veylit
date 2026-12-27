@@ -66,6 +66,7 @@ turn this off or check by hand in **Settings › About**.
 | **Today** | Your next meeting, from any calendar on your Mac (Google Calendar too), with a countdown and a one-click **Join** (Zoom, Meet, Teams, Webex), iPhone Live Activities, alarms and the latest alert, all in one place. |
 | **iPhone Live Activities** | Rides, deliveries and scores that macOS shows from your iPhone appear in the island. Shortcuts can push their own with `veylit://activity`. |
 | **AirPods & Bluetooth** | Connect your AirPods and the island shows left, right and case battery rings. Click the battery for every device, with one-click connect. |
+| **Battery Care** | Click the battery for your Mac's battery health, charge cycles, condition and time left. Choose when Veylit says it's low, and turn on a reminder when it has charged enough. |
 | **Clipboard history** | ⌃⌥V opens everything you copied in the last 24 hours (or 7 days): rest the pointer on a copy to see it in full, click to copy it again. Videos play, websites show their first screen, files and colours open up. Type to search, ↩ to paste, ⌘P to pin. Drag the window anywhere; click outside to close it. |
 | **Undo** | Close an app or move, rename or trash a file by mistake? ⌃⌥Z brings it back, or pick it in the Undo tab. |
 | **Automatic privacy** | Screen sharing, presenting or (optionally) your camera turns Privacy on by itself, so titles, notes and clips stay hidden, then turns it off afterwards. |
@@ -148,6 +149,7 @@ their frames with `veylit://tourframes` (see `src/TourFrame.swift`), and ffmpeg 
 | `src/IslandViews.swift` | Compact, peek and expanded views, header and tabs |
 | `src/Cards.swift` | Now Playing, Today, Focus and Shelf cards |
 | `src/Devices.swift` | AirPods and Bluetooth devices, battery rings, Devices card |
+| `src/BatteryCare.swift` | Battery health, low and charged-enough alerts, their settings |
 | `src/Clipboard.swift`, `ClipboardBoard.swift` | Clipboard history, its window and keyboard handling |
 | `src/Notes.swift`, `NoteWindow.swift` | Floating notes, saving to Apple Notes, the note window |
 | `src/Spaces.swift`, `SpaceMap.swift`, `SpacePictures.swift`, `WindowDrag.swift` | The Desktops tab: reading and changing desktops, its card, pictures, carrying windows |

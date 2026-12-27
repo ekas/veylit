@@ -339,6 +339,10 @@ final class SystemMonitor {
             if model.batteryLevel != level { model.batteryLevel = level }
             if model.plugged != plugged { model.plugged = plugged }
             if model.charging != charging { model.charging = charging }
+            // macOS says -1 while it's still working it out, and neither time means anything when it's plugged in but not charging.
+            let left = desc[(charging ? kIOPSTimeToFullChargeKey : kIOPSTimeToEmptyKey) as String] as? Int ?? -1
+            let minutes = (charging || !plugged) && left > 0 ? left : nil
+            if BatteryCare.shared.minutes != minutes { BatteryCare.shared.minutes = minutes }
             break
         }
     }

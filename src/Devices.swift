@@ -71,7 +71,8 @@ final class DevicesModel {
 
     var cardHeight: CGFloat {
         let rows = 1 + connected.count + nearbyAudio.count
-        return min(196, CGFloat(rows) * 46 + (nearbyAudio.isEmpty ? 0 : 22))
+        let battery = SystemModel.shared.hasBattery ? BatteryCareStrip.height + 4 : 0
+        return min(196, CGFloat(rows) * 46 + (nearbyAudio.isEmpty ? 0 : 22)) + battery
     }
 }
 
@@ -274,9 +275,10 @@ struct DevicesCard: View {
         ScrollView(showsIndicators: false) {
             VStack(spacing: 4) {
                 DeviceRow(symbol: "laptopcomputer", name: Self.macName,
-                          detail: sys.plugged ? (sys.charging ? "Charging" : "Connected to power") : "On battery") {
+                          detail: sys.hasBattery ? BatteryCare.detail(plugged: sys.plugged, charging: sys.charging, minutes: BatteryCare.shared.minutes) : "Connected to power") {
                     if sys.hasBattery { LevelPill(level: sys.batteryLevel, charging: sys.plugged) }
                 }
+                if sys.hasBattery { BatteryCareStrip() }
                 ForEach(model.connected) { d in
                     DeviceRow(symbol: d.symbol, name: d.name, detail: d.isAudio ? "Connected · audio" : "Connected") {
                         HStack(spacing: 6) {

@@ -427,6 +427,7 @@ private struct DevicesPane: View {
                     } label: { Label(d.name, systemImage: d.symbol) }
                 }
             }
+            BatteryCareSettings()
         }
         .formStyle(.grouped)
     }
