@@ -286,6 +286,13 @@ enum Debug {
             DevicesModel.shared.lastConnected = d
             if !DevicesModel.shared.devices.contains(where: { $0.id == "demo" }) { DevicesModel.shared.devices.insert(d, at: 0) }
             if q("peek") != "0" { model.showPeek(.device, seconds: 60) }
+        case "/battery":
+            // Pretends the charge is at a level, until macOS next reports the real one.
+            let sys = SystemModel.shared
+            sys.hasBattery = true
+            BatteryCare.shared.minutes = nil
+            sys.batteryLevel = q("level").flatMap(Int.init) ?? sys.batteryLevel
+            if let plugged = q("plugged") { sys.plugged = plugged == "1"; sys.charging = sys.plugged }
         case "/privacy":
             withAnimation { Activities.shared.privacy = q("on") != "0" }
             if q("on") != "0" { model.showPeek(.privacy, seconds: 60) }

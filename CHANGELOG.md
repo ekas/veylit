@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+**New**
+- **Battery Care**: click the battery in the island for your Mac's battery health, charge cycles,
+  condition and the time left. Veylit can also tell you when it has charged enough (off until you
+  turn it on), and you choose the level for the low battery alert. Both are in Settings › Devices.
+
 ## 2.6.0
 
 **New**
