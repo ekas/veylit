@@ -103,9 +103,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         add("Clipboard History", #selector(showClipboard))
         add("Undo Last Close or Move", #selector(undoLast))
         add("Open a Note", #selector(quickNote))
+        add("Copy Localhost Link for Other Devices", #selector(copyLocalLink))
+        add("Open Page on Simulator or Phone", #selector(openOnDevice))
         add("Start Focus (25 min)", #selector(startFocus))
         add("Privacy Mode", #selector(togglePrivacy))
-        for (i, shortcut) in ["⌃⌥Space", "⌃⌥V", "⌃⌥Z", "⌃⌥N", "", "⌃⌥P"].enumerated() where !shortcut.isEmpty {
+        for (i, shortcut) in ["⌃⌥Space", "⌃⌥V", "⌃⌥Z", "⌃⌥N", "⌃⌥L", "⌃⌥O", "", "⌃⌥P"].enumerated() where !shortcut.isEmpty {
             // Show the global shortcuts as hints beside each item.
             let attributed = NSMutableAttributedString(string: menu.items[i].title + "  ")
             attributed.append(NSAttributedString(string: shortcut, attributes: [.foregroundColor: NSColor.tertiaryLabelColor]))
@@ -169,6 +171,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             case "clipboard": ClipboardController.shared.show()
             case "shelf": island?.open(.shelf)
             case "note": NoteWindow.shared.show()
+            case "locallink": LocalLink.copy()
+            case "openondevice": LocalLink.open()
             case "recent": island?.open(.recent)
             case "clips": if P.clipsTab { island?.open(.clips) }
             case "spaces": if P.spaces { island?.open(.spaces) }
@@ -187,6 +191,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc func showIsland() { if IslandModel.shared.mode != .expanded { island?.toggle() } }
     @objc func undoLast() { RecentsModel.shared.undoLast() }
     @objc func showTour() { Tour.show() }
+    @objc func copyLocalLink() { LocalLink.copy() }
+    @objc func openOnDevice() { LocalLink.open() }
     @objc func quickNote() { NoteWindow.shared.toggle() }
     @objc func startFocus() { Activities.shared.start(); island?.open(.focus) }
     @objc func togglePrivacy() { PrivacyGuard.shared.manualToggle(); withAnimation(Motion.smooth) { Activities.shared.privacy.toggle() } }
@@ -206,7 +212,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
-// MARK: - Global shortcuts (⌃⌥Space, ⌃⌥N, ⌃⌥P, ⌃⌥V, ⌃⌥Z)
+// MARK: - Global shortcuts (⌃⌥Space, ⌃⌥N, ⌃⌥P, ⌃⌥V, ⌃⌥Z, ⌃⌥L, ⌃⌥O)
 
 final class HotKeys {
     private var handler: EventHandlerRef?
@@ -220,6 +226,8 @@ final class HotKeys {
             case 3: PrivacyGuard.shared.manualToggle(); withAnimation(Motion.smooth) { Activities.shared.privacy.toggle() }
             case 4: ClipboardController.shared.toggle()
             case 5: RecentsModel.shared.undoLast()
+            case 6: LocalLink.copy()
+            case 7: LocalLink.open()
             default: break
             }
         }
@@ -236,7 +244,7 @@ final class HotKeys {
             HotKeys.perform(id.id)
             return noErr
         }, 1, &spec, nil, &handler)
-        for (id, key) in [(UInt32(1), UInt32(kVK_Space)), (2, UInt32(kVK_ANSI_N)), (3, UInt32(kVK_ANSI_P)), (4, UInt32(kVK_ANSI_V)), (5, UInt32(kVK_ANSI_Z))] {
+        for (id, key) in [(UInt32(1), UInt32(kVK_Space)), (2, UInt32(kVK_ANSI_N)), (3, UInt32(kVK_ANSI_P)), (4, UInt32(kVK_ANSI_V)), (5, UInt32(kVK_ANSI_Z)), (6, UInt32(kVK_ANSI_L)), (7, UInt32(kVK_ANSI_O))] {
             var ref: EventHotKeyRef?
             if RegisterEventHotKey(key, Self.modifiers, EventHotKeyID(signature: 0x56594C54, id: id), GetApplicationEventTarget(), 0, &ref) == noErr, let ref { keys.append(ref) }
         }
@@ -293,6 +301,7 @@ enum Debug {
             BatteryCare.shared.minutes = nil
             sys.batteryLevel = q("level").flatMap(Int.init) ?? sys.batteryLevel
             if let plugged = q("plugged") { sys.plugged = plugged == "1"; sys.charging = sys.plugged }
+        case "/localpage": LocalLink.show(q("on") != "0")
         case "/privacy":
             withAnimation { Activities.shared.privacy = q("on") != "0" }
             if q("on") != "0" { model.showPeek(.privacy, seconds: 60) }
@@ -326,7 +335,7 @@ enum Debug {
             // What each floating window says about itself, to check the shortcuts against.
             guard let path = q("path") else { break }
             let lines = NSApp.windows.filter { $0 is NSPanel && $0.isVisible }.map { "\(type(of: $0)) key=\($0.isKeyWindow) space=\($0.isOnActiveSpace) seen=\($0.occlusionState.contains(.visible)) alpha=\($0.alphaValue)" }
-            try? (["app active=\(NSApp.isActive) front=\(NSWorkspace.shared.frontmostApplication?.localizedName ?? "none") clips=\(ClipboardModel.shared.visible) mode=\(model.mode)"] + lines).joined(separator: "\n").write(toFile: path, atomically: true, encoding: .utf8)
+            try? (["app active=\(NSApp.isActive) front=\(NSWorkspace.shared.frontmostApplication?.localizedName ?? "none") clips=\(ClipboardModel.shared.visible) mode=\(model.mode) localpage=\(model.localPage)"] + lines).joined(separator: "\n").write(toFile: path, atomically: true, encoding: .utf8)
         case "/undo": RecentsModel.shared.undoLast()
         case "/toggle": HotKeys.perform(1)
         case "/hideclips": ClipboardController.shared.hide()

@@ -282,6 +282,7 @@ final class IslandController {
             }
             model.clearPeek()
             LiveCenter.shared.dismissVisible()
+            LocalLink.look()
             withAnimation(Motion.pick(Motion.grow)) { model.mode = .expanded; if model.tab != .help { Tips.shared.consider() } }
             haptic(.levelChange)
         }

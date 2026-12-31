@@ -166,8 +166,10 @@ final class IslandModel {
     var restingPadding: CGFloat { 4 + 6 * restingScale }
     /// Space either side of what's in the open island.
     var cardInset: CGFloat { compact ? 14 : 20 }
-    /// The Desktops and Clipboard tabs each make the tab bar one icon longer.
-    private var expandedWidth: CGFloat { (compact ? 432 : 500) + (P.spaces ? 28 : 0) + (P.clipsTab ? 28 : 0) }
+    /// Your browser is on a localhost page, so the island offers its link.
+    var localPage = false
+    /// The Desktops and Clipboard tabs each make the tab bar one icon longer, and so does the localhost link.
+    private var expandedWidth: CGFloat { (compact ? 432 : 500) + (P.spaces ? 28 : 0) + (P.clipsTab ? 28 : 0) + (localPage ? 28 : 0) }
     var hud: HUDKind?
     var hudValue: Double = 0
     var hudCharging = false

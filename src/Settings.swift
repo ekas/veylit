@@ -177,8 +177,11 @@ private struct GeneralPane: View {
                 LabeledContent("Clipboard history") { Text("⌃⌥V").monospaced() }
                 LabeledContent("Undo the last thing you closed or moved") { Text("⌃⌥Z").monospaced() }
                 LabeledContent("Floating note") { Text("⌃⌥N").monospaced() }
+                LabeledContent("Copy a localhost link for other devices") { Text("⌃⌥L").monospaced() }
+                LabeledContent("Open the page on a simulator or plugged-in phone") { Text("⌃⌥O").monospaced() }
                 LabeledContent("Privacy mode") { Text("⌃⌥P").monospaced() }
             }
+            LocalLinkSettings()
         }
         .formStyle(.grouped)
     }

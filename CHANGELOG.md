@@ -6,6 +6,14 @@
 - **Battery Care**: click the battery in the island for your Mac's battery health, charge cycles,
   condition and the time left. Veylit can also tell you when it has charged enough (off until you
   turn it on), and you choose the level for the low battery alert. Both are in Settings › Devices.
+- **Localhost links**: press ⌃⌥L on a localhost page in Chrome, Safari or another Chromium browser to
+  copy the same link with your Mac's network address, so your phone can open it. Veylit also says when
+  your server only answers this Mac.
+- **Open on a simulator or phone**: ⌃⌥O opens the page on a running iOS simulator or Android emulator,
+  or on a phone plugged in by cable.
+- **A link button in the island**: on a localhost page, the island's top row has both of these. It
+  appears once you let Veylit see your browser's tab. Turn it off, or allow a browser, in Settings ›
+  General.
 
 ## 2.6.0
 

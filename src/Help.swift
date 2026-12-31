@@ -17,6 +17,8 @@ enum Help {
         Shortcut(id: 4, keys: "⌃⌥V", name: "Clipboard", new: true),
         Shortcut(id: 2, keys: "⌃⌥N", name: "Floating note", new: true),
         Shortcut(id: 5, keys: "⌃⌥Z", name: "Undo close or move", new: true),
+        Shortcut(id: 6, keys: "⌃⌥L", name: "Share localhost", new: false),
+        Shortcut(id: 7, keys: "⌃⌥O", name: "Open on simulator", new: false),
         Shortcut(id: 3, keys: "⌃⌥P", name: "Privacy mode", new: false),
     ]
 
@@ -56,7 +58,7 @@ enum Help {
     static func closed() { showingNews = false }
 
     private static let row: CGFloat = 25
-    static var height: CGFloat { 20 + row * 5 + (showingNews ? 26 : 0) }
+    static var height: CGFloat { 20 + row * CGFloat(shortcuts.count) + (showingNews ? 26 : 0) }
 
     struct Card: View {
         var body: some View {
