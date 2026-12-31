@@ -69,6 +69,7 @@ those, download the latest version once by hand.
 | **AirPods & Bluetooth** | Connect your AirPods and the island shows left, right and case battery rings. Click the battery for every device, with one-click connect. |
 | **Battery Care** | Click the battery for your Mac's battery health, charge cycles, condition and time left. Choose when Veylit says it's low, and turn on a reminder when it has charged enough. |
 | **Clipboard history** | ⌃⌥V opens everything you copied in the last 24 hours (or 7 or 30 days): rest the pointer on a copy to see it in full, click to copy it again. Videos play, websites show their first screen, files and colours open up. Type to search, ↩ to paste, ⌘P to pin. It can also remember the page or file each copy came from (Settings › Clipboard): ⌥↩ pastes it with its source, ⌥⇧↩ pastes a rough reference, ⌘O goes back there. A **Copies** tab in the island shows the latest ones, if you turn it on. Drag the window anywhere; click outside to close it. |
+| **Localhost links** | On a `localhost` page, press ⌃⌥L to copy the same link with your Mac's network address, ready to open on your phone. Veylit tells you if your server only answers this Mac. ⌃⌥O opens the page straight on a running iOS simulator or Android emulator, or on an iPhone or Android phone plugged in by cable (uses Xcode's or Android Studio's tools; an iPhone needs Developer Mode). Let Veylit see your browser's tab (Settings › General) and a link button with both appears in the island whenever you're on a `localhost` page. Works with Chrome, Safari, Edge, Brave, Arc and other Chromium browsers. |
 | **Undo** | Close an app or move, rename or trash a file by mistake? ⌃⌥Z brings it back, or pick it in the Undo tab. |
 | **Automatic privacy** | Screen sharing, presenting or (optionally) your camera turns Privacy on by itself, so titles, notes and clips stay hidden, then turns it off afterwards. |
 | **Lock Screen** | A glass now-playing card on the lock screen with play/pause and skip, or your focus timer or alarm when nothing's playing. |
@@ -90,7 +91,7 @@ those, download the latest version once by hand.
   right now: the meeting about to start, the ride arriving, the song playing.
 - **Pets.** Pick a cat, dog, wolf, parrot, bunny or penguin in Settings, Island. Each one crosses the notch
   in its own way, keeps its own habits, and curls up when you're away. Off until you choose one.
-- **Shortcuts:** ⌃⌥Space island · ⌃⌥V clipboard · ⌃⌥Z undo · ⌃⌥N note · ⌃⌥P privacy mode. The ? in the island lists them all, with the gestures.
+- **Shortcuts:** ⌃⌥Space island · ⌃⌥V clipboard · ⌃⌥Z undo · ⌃⌥N note · ⌃⌥L localhost link · ⌃⌥O open on simulator or phone · ⌃⌥P privacy mode. The ? in the island lists them all, with the gestures.
 - **Privacy mode** hides titles, notes and alerts with one shortcut, for screen sharing.
 
 ## Performance
@@ -160,6 +161,8 @@ their frames with `veylit://tourframes` (see `src/TourFrame.swift`), and ffmpeg 
 | `src/Clipboard.swift`, `ClipboardBoard.swift` | Clipboard history, its window and keyboard handling |
 | `src/ClipsCard.swift` | The Copies tab in the island |
 | `src/ClipSource.swift`, `ClipLook.swift` | Where a copy came from, and pasting it with its source |
+| `src/LocalLink.swift` | ⌃⌥L: a localhost page as a link other devices can open, and the island's link button |
+| `src/DeviceLink.swift` | ⌃⌥O: opens the page on a simulator, or a phone on a cable |
 | `src/Notes.swift`, `NoteWindow.swift` | Floating notes, saving to Apple Notes, the note window |
 | `src/Spaces.swift`, `SpaceMap.swift`, `SpacePictures.swift`, `WindowDrag.swift` | The Desktops tab: reading and changing desktops, its card, pictures, carrying windows |
 | `src/Privacy.swift` | Automatic privacy mode |
@@ -215,7 +218,7 @@ Turn the count off in **Settings › About › Count this Mac anonymously**, or 
 
 ## Shortcuts app
 
-`veylit://timer`, `veylit://note`, `veylit://shelf`, `veylit://clipboard`, `veylit://privacy`, `veylit://settings`.
+`veylit://timer`, `veylit://note`, `veylit://shelf`, `veylit://clipboard`, `veylit://locallink`, `veylit://openondevice`, `veylit://privacy`, `veylit://settings`.
 With Settings → Today & Alerts → *Allow Shortcuts* on:
 `veylit://notify?title=…&body=…` and `veylit://activity?id=…&app=…&title=…&detail=…&progress=0.5` (add `&end=1` to finish).
 

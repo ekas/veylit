@@ -434,6 +434,7 @@ struct IslandHeader: View {
         HStack(spacing: 2) {
             TabBar().layoutPriority(1)
             Spacer(minLength: 4)
+            if model.localPage { LocalLinkButton().transition(.scale(scale: 0.6).combined(with: .opacity)) }
             StatusButton(selected: model.tab == .devices)
             Button { NoteWindow.shared.show() } label: {
                 Image(systemName: "square.and.pencil").font(.system(size: 12, weight: .semibold)).foregroundStyle(Ink.secondary)
@@ -458,6 +459,27 @@ struct IslandHeader: View {
             .buttonStyle(IconButtonStyle(size: 26))
             .help("Veylit Settings")
         }
+    }
+}
+
+/// Shown while your browser is on a localhost page: the same two things as ⌃⌥L and ⌃⌥O.
+private struct LocalLinkButton: View {
+    @State private var hover = false
+    var body: some View {
+        Menu {
+            Button { LocalLink.copy() } label: { Label("Copy Link for Other Devices", systemImage: "doc.on.doc") }
+            Button { LocalLink.open() } label: { Label("Open on Simulator or Phone", systemImage: "iphone") }
+        } label: {
+            Image(systemName: "link").font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(hover ? Ink.primary : Ink.secondary)
+                .frame(width: 26, height: 26)
+                .background(Circle().fill(hover ? Ink.fillHover : .clear))
+                .contentShape(Circle())
+        }
+        .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
+        .onHover { hover = $0 }
+        .animation(.easeOut(duration: 0.14), value: hover)
+        .help("Share your localhost page (⌃⌥L, ⌃⌥O)").accessibilityLabel("Share your localhost page")
     }
 }
 
